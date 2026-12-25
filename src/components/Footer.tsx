@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { copy, to, type Lang } from "@/content";
+import { pageKeys, paths, phoneHref, site } from "@/lib/site";
+import { Logo } from "./Logo";
+
+export function Footer({ lang, cta = true }: { lang: Lang; cta?: boolean }) {
+  const c = copy[lang];
+  return (
+    <footer>
+      {cta && (
+        <div className="closing">
+          <div className="wrap">
+            <h2>{c.closing.title}</h2>
+            <div><p>{c.closing.text}</p><Link className="btn white" href={to(lang, paths.contact)}>{c.hero.cta}</Link></div>
+          </div>
+        </div>
+      )}
+      <div className="foot">
+        <div className="wrap foot-grid">
+          <div><Logo /><p>{c.footer.text}</p></div>
+          <nav aria-label={c.footer.pages}><h2>{c.footer.pages}</h2>{pageKeys.map((k) => <Link key={k} href={to(lang, paths[k])}>{c.nav[k]}</Link>)}</nav>
+          <nav aria-label={c.footer.services}><h2>{c.footer.services}</h2>{c.services.map((s) => <Link key={s.id} href={`${to(lang, paths.services)}#${s.id}`}>{s.name}</Link>)}</nav>
+          <div><h2>{c.footer.contact}</h2>
+            {phoneHref ? <a href={phoneHref}>{site.phone}</a> : <span>{site.phone}</span>}
+            <a href={`mailto:${site.email}`}>{site.email}</a><span>{site.address[lang]}</span></div>
+        </div>
+        <p className="wrap legal">© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,73 @@
+import type { Copy } from "./types";
+
+export const en: Copy = {
+  skip: "Skip to content", menu: "Menu", close: "Close", mainNav: "Main", homeLabel: "Softlakes home",
+  nav: { home: "Home", services: "Services", work: "Work", contact: "Contact" },
+  contactUs: "Let’s talk",
+  meta: {
+    home: { title: "Softlakes | E-commerce Websites for Online Brands in Bangladesh", description: "From Facebook page to your own brand. Softlakes builds websites, online stores, AI agents, apps, software and SEO for people who sell online." },
+    services: { title: "Websites, E-commerce, AI Agents, Apps and SEO | Softlakes", description: "Brand websites, online stores with bKash and cash on delivery, AI agents for your inbox, mobile apps, order and stock software, and SEO." },
+    work: { title: "Our Work: Stores, Apps and Brand Websites | Softlakes", description: "Online stores, websites, apps, software and AI agents by Softlakes for brands in Bangladesh and abroad." },
+    contact: { title: "Contact Softlakes | Start Your Brand’s Website", description: "Tell us about your page or brand in a few lines. We reply with what you need and a written price before any work begins." },
+  },
+  hero: { line1: "From page", line2: "to brand", text: "Your page already sells. Now get your own website, your own store and your own name.", cta: "Start my brand", second: "See our work" },
+  builder: {
+    title: "See your store right now", text: "Type your name. Pick a product and a colour.",
+    name: "Brand name", nameDefault: "Nila", product: "What you sell", color: "Brand colour", cta: "I want a store like this",
+    kinds: [
+      { id: "perfume", label: "Beauty", item: "Signature perfume", price: "৳ 2,450" },
+      { id: "tshirt", label: "Fashion", item: "Oversized T-shirt", price: "৳ 890" },
+      { id: "headphone", label: "Gadgets", item: "Wireless headphones", price: "৳ 3,200" },
+      { id: "honey", label: "Food", item: "Sundarbans honey", price: "৳ 750" },
+    ],
+    colors: ["Blue", "Purple", "Pink", "Red", "Green", "Black"],
+  },
+  inbox: {
+    title: "More sales, less inbox", text: "Price, size and delivery charge are all in the store. Customers order by themselves, and you just pack.",
+    before: "Now, in your inbox", after: "Next, in your store",
+    chats: ["Price please?", "Do you have L?", "Delivery charge?", "Why no reply", "Never mind, bought it from another page"],
+    orders: [["Oversized T-shirt, L", "Dhaka, paid with bKash", "৳ 890"], ["Signature perfume", "Chattogram, cash on delivery", "৳ 2,450"], ["Oversized T-shirt, M", "Rajshahi, paid with Nagad", "৳ 890"]],
+  },
+  servicesHome: { title: "What it takes to run a brand", more: "All services in detail" },
+  workHome: { title: "The work speaks", all: "See all work" },
+  process: {
+    title: "From first chat to live, in four steps",
+    steps: [["Talk", "We look at your page and hear what you sell and where you’re stuck."], ["Plan and price", "What we’ll build and what it costs, in writing before we start."], ["Design", "See it on your own phone. If you don’t like it, we change it."], ["Live", "We launch it, show you how to run it, and look after it."]],
+  },
+  faqTitle: "Good questions",
+  closing: { title: "Sell under your own name", text: "Send us your page link. We’ll tell you where to start." },
+  servicesPage: { title: "Your brand. Our technical headache.", text: "Start with one thing. Add the rest as you grow.", navLabel: "Services on this page", goodFor: "Good for:", ask: "Talk about this" },
+  workPage: { title: "From Bogura to the world", text: "Businesses at home and clients abroad get the same standard of work.", filter: "Projects from", all: "Everywhere", local: "Bangladesh", intl: "International", sample: "Sample project", visit: "Visit the site", shotAlt: "Home page of the {name} website" },
+  contactPage: { title: "Tell us about your brand", text: "A page link and a few lines are enough. Bangla, English or Banglish all work.", direct: "Reach us directly", phone: "Phone and WhatsApp", email: "Email", address: "Address", area: "Where we work", areaValue: "Bangladesh and worldwide" },
+  form: {
+    name: "Your name", phone: "Phone or WhatsApp", business: "Brand or page", businessHint: "Name or page link",
+    needs: "What do you need? Skip this if you’re not sure.", details: "Anything else?",
+    sendWhatsapp: "Send on WhatsApp", sendEmail: "Send by email", ready: "Your message is ready.",
+    opened: "{app} should have opened with it filled in. If not, copy it and send it to {to}.",
+    whatsapp: "WhatsApp", emailApp: "Your email app", copy: "Copy message", copied: "Copied", subject: "New project",
+    message: { hello: "Hello Softlakes,", name: "Name", business: "Brand", phone: "Phone", needs: "Interested in", details: "Details" },
+  },
+  footer: { text: "Websites, stores, software and AI for online brands.", pages: "Pages", services: "Services", contact: "Contact" },
+  notFound: { title: "This page isn’t here", text: "The link has changed, or it never existed.", back: "Back to home" },
+  services: [
+    { id: "website", name: "Brand website", short: "One look, and people know this is a real brand.", intro: "When people hear your name, they search for it. Finding your own website there, and not only a page, builds trust.", includes: ["Designed for your brand, not a template", "Bangla, English or both", "Opens fast on mobile data", "Domain, hosting and brand email set up"], goodFor: "Pages that sell well but have no home of their own." },
+    { id: "store", name: "Online store", short: "Customers order and pay by themselves. Even at 3 AM.", intro: "They see your post, land in your store, pick a size and order. You get a tidy order with name, address and payment.", includes: ["bKash, Nagad, card and cash on delivery", "Sizes, colours, stock and offer codes", "Orders ready to hand to the courier", "Pixel setup for Facebook and Instagram ads"], goodFor: "Anyone who sells regularly on Facebook or Instagram." },
+    { id: "ai", name: "AI agent", short: "You sleep. Your inbox still gets instant replies.", intro: "Tired of answering the same questions all day? The agent handles price, size, stock and delivery, and passes anything tricky to you.", includes: ["Messenger, Instagram, WhatsApp and your website", "Understands Bangla, English and Banglish", "Answers from your own prices and stock", "Automatic follow-ups and reminders"], goodFor: "Sellers who lose orders to slow replies." },
+    { id: "app", name: "Mobile app", short: "Your brand on your regulars’ phones.", intro: "An app pays off when customers keep coming back. If you don’t need one yet, we’ll say so.", includes: ["Android and iPhone from one project", "Login with a phone number", "Notifications for new drops and offers", "Publishing to the Play Store and App Store"], goodFor: "Brands with many repeat customers, or a service idea of your own." },
+    { id: "software", name: "Order and stock software", short: "No more Excel and notebooks. Everything on one dashboard.", intro: "Orders, stock, returns, courier payments and profit in one place. If you have a shop, the POS runs on the same stock.", includes: ["Page, store and shop orders together", "Early warning when stock runs low", "Returns and courier payments tracked", "Separate logins for your team"], goodFor: "Sellers whose numbers get messy as orders grow." },
+    { id: "seo", name: "SEO", short: "Don’t live on boosts alone. Get customers from Google too.", intro: "People search Google when they’re ready to buy. We work to get your products seen there.", includes: ["The exact words your customers search", "Product page SEO in Bangla and English", "Speed and technical fixes", "A monthly report in plain language"], goodFor: "Sellers whose sales stop the day the boost stops." },
+  ],
+  faqs: [
+    ["My page already sells. Why a website?", "Keep the page running. But if something happens to it, your business stops, and people searching Google won’t find your posts. A website is a place you own. Send customers there from ads, posts and your bio."],
+    ["Anyone can build a website now. Will yours hold up?", "Building one is easy. Keeping it working every day is the hard part. We guarantee that what we hand over is ready for real customers and real orders. Before launch we test it on phones, on slow internet and through every step of an order. Regular backups mean your orders and records can be restored if something goes wrong, and we take care of updates and maintenance after launch."],
+    ["How much does it cost?", "It depends on what you need. A small store and custom software don’t cost the same. Send your page link and we’ll give you a written price before any work begins."],
+    ["Can I upload products myself?", "Yes, from your phone. If you can post, you can add a product. We show you how at launch."],
+    ["Who owns the website?", "You do. The domain is in your name and you hold all the logins."],
+  ],
+  ui: {
+    brand: "Nila", cream: "Hydrating cream", creamPrice: "৳ 1,150", item: "Signature perfume", price: "৳ 2,450", cod: "Cash on delivery nationwide", buy: "Buy now", size: ["50 ml", "100 ml"], weight: ["500 g", "1 kg"], newOrder: "New order", justNow: "Just now",
+    menu: ["New", "Collection", "Our story"], headline: "The new collection is here",
+    chat: ["L size ache? dam koto?", "Yes, we have it. It’s ৳890, and delivery in Dhaka is ৳60. Shall I take the order?", "ok den", "Great. Please send your name, address and phone."], chatGadget: ["warranty koto din?", "One year, with free replacement. Black and blue are both in stock.", "nil ta nibo", "Great choice. Please send your name, address and phone."], salesAmount: "৳ 1,84,500", dueAmount: "৳ 32,750", sales: "Sales this week", stock: "Low stock", due: "Courier owes you", days: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+    search: "oversized t shirt bangladesh", result: "Oversized T-shirts | Your brand", resultText: "12 colours, every size. Cash on delivery.", track: "Order tracking", steps: ["Packed", "With courier", "Arrives today"],
+  },
+};
