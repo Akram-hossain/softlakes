@@ -11,11 +11,11 @@ export const en: Copy = {
     contact: { title: "Contact Softlakes | Start a Project", description: "Tell us what you want to build. You get a written plan and price before any work starts. WhatsApp, phone or email." },
   },
   hero: {
-    line1: "The website they see.", line2: "The system that runs it.",
-    text: "Softlakes builds both: websites, web applications, POS, business software, SEO and AI automation, for companies in Bangladesh and worldwide.",
+    line1: "Need a website, web app or POS?", line2: "We build it for you.",
+    text: "Softlakes is a software company. We design, build and look after digital products for businesses in Bangladesh and worldwide. Pick what you need:",
     work: "See our work", above: "What your customers see", below: "What runs your business",
   },
-  servicesHome: { title: "Everything your business runs on, from one team", text: "Start with one. The rest connects when you need it.", more: "All services in detail" },
+  servicesHome: { title: "What we can build for you", text: "Six services from one team. Start with one, and connect the rest when you need it.", more: "All services in detail" },
   workHome: { title: "Live work, open to visit", text: "Three businesses, three very different websites. Open any of them.", all: "See all work" },
   promise: {
     title: "Anyone can launch it. We keep it running.",
@@ -33,7 +33,7 @@ export const en: Copy = {
   },
   faqTitle: "Questions we hear first",
   closing: { title: "Let’s build it", text: "Tell us what you need in a few lines. We’ll reply with where to start." },
-  servicesPage: { title: "From the first page to the last invoice", text: "Six services that work alone and connect together.", navLabel: "Services on this page", ask: "Talk about this" },
+  servicesPage: { title: "What we build for your business", text: "Websites, web applications, POS, business software, SEO and AI automation. Take one, or connect them all.", navLabel: "Services on this page", ask: "Talk about this" },
   workPage: {
     title: "See what we’ve built", text: "Real businesses, live websites. Open them and look around.",
     local: "Clients in Bangladesh", intl: "International", intlText: "Samples of the kind of systems we build. Client projects are being added.",

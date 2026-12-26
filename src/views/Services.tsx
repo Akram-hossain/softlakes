@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Wave } from "@/components/Hero";
+import { Art, Decor } from "@/components/Lake";
 import { ServiceScreen } from "@/components/screens";
 import { copy, to, type Lang } from "@/content";
 import { crumbs, JsonLd } from "@/lib/seo";
@@ -21,7 +22,8 @@ export function Services({ lang }: { lang: Lang }) {
         <div className="depths">
           {c.services.map((s, i) => (
             <section key={s.id} id={s.id} className="depth">
-              {i === 2 && <Wave />}
+              {i === 2 && <><Wave /><div className="edge" aria-hidden="true"><Art name="reeds-a" className="right" /><Art name="lily-side" /></div><Decor><div className="rays" /></Decor></>}
+              {(i === 3 || i === 5) && <Decor><Art name="fish" /></Decor>}
               <div className="wrap">
                 <div className="depth-text">
                   <h2>{s.name}</h2>

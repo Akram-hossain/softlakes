@@ -2,6 +2,7 @@ import Link from "next/link";
 import { copy, to, type Lang } from "@/content";
 import { pageKeys, paths, phoneHref, site } from "@/lib/site";
 import { Wave } from "./Hero";
+import { Art, Decor } from "./Lake";
 import { Logo } from "./Logo";
 
 export function Footer({ lang, cta = true }: { lang: Lang; cta?: boolean }) {
@@ -9,16 +10,19 @@ export function Footer({ lang, cta = true }: { lang: Lang; cta?: boolean }) {
   return (
     <footer className={cta ? "" : "short"}>
       {cta && (
-        <div className="closing">
+        <div className="closing" data-water>
+          <Wave />
+          <Decor><Art name="shore" /><Art name="reeds-a" className="left" /><Art name="reeds-b" className="right" /></Decor>
           <div className="wrap"><p>{c.closing.text}</p><Link className="btn" href={to(lang, paths.contact)}>{c.start}</Link></div>
           <h2><span>{c.closing.title}</span></h2>
         </div>
       )}
-      <div className="foot">
+      <div className="foot" data-water>
         <Wave />
+        <Decor><Art name="fish" /><Art name="bed" /></Decor>
         {cta && <p className="mirror" aria-hidden="true"><span>{c.closing.title}</span></p>}
         <div className="wrap foot-grid">
-          <div><Logo /><p>{c.footer.text}</p></div>
+          <div><Logo id="lake-foot-" /><p>{c.footer.text}</p></div>
           <nav aria-label={c.footer.pages}><h2>{c.footer.pages}</h2>{pageKeys.map((k) => <Link key={k} href={to(lang, paths[k])}>{c.nav[k]}</Link>)}</nav>
           <nav aria-label={c.footer.services}><h2>{c.footer.services}</h2>{c.services.map((s) => <Link key={s.id} href={`${to(lang, paths.services)}#${s.id}`}>{s.name}</Link>)}</nav>
           <div><h2>{c.footer.contact}</h2>

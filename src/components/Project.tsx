@@ -12,7 +12,7 @@ export function Project({ p, lang, level = 3, first = false }: { p: P; lang: Lan
     <article className={`case${p.dark ? " dark" : ""}`} style={{ background: p.tint }}>
       <div className="case-text">
         <H>{t.title}</H>
-        <p className="meta">{t.type}, {t.place}</p>
+        <p className="meta">{t.type}</p>
         <p>{t.summary}</p>
         <ul>{t.built.map((b) => <li key={b}>{b}</li>)}</ul>
         <a className="btn" style={p.dark ? { background: "#fff", color: "#081532" } : { background: "#081532" }} href={(lang === "en" && p.hrefEn) || p.href} target="_blank" rel="noopener" aria-label={`${w.visit}: ${t.title}`}>{w.visit}</a>

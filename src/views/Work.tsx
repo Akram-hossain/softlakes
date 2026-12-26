@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import { Footer } from "@/components/Footer";
+import { Wave } from "@/components/Hero";
+import { Art, Decor } from "@/components/Lake";
 import { Project } from "@/components/Project";
 import { ServiceScreen } from "@/components/screens";
 import { copy, type Lang, type Ui } from "@/content";
@@ -32,7 +34,10 @@ export function Work({ lang }: { lang: Lang }) {
         <section className="wrap" aria-label={t.local}>
           <div className="cases">{projects.map((p, i) => <Project key={p.id} p={p} lang={lang} level={2} first={i === 0} />)}</div>
         </section>
-        <section className="wrap block">
+        <section className="surface samples-home" data-water>
+          <Wave />
+          <Decor className="glints"><Art name="pads-a" className="one" /></Decor>
+          <div className="wrap block">
           <div className="head"><h2>{t.intl}</h2><p>{t.intlText}</p></div>
           <div className="samples">
             {samples.map((s) => (
@@ -43,6 +48,7 @@ export function Work({ lang }: { lang: Lang }) {
                 <p>{s[lang].text}</p>
               </article>
             ))}
+          </div>
           </div>
         </section>
         <JsonLd data={crumbs(lang, "work")} />
