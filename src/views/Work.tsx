@@ -6,8 +6,22 @@ import { copy, type Lang, type Ui } from "@/content";
 import { projects, samples, type Sample } from "@/content/projects";
 import { crumbs, JsonLd } from "@/lib/seo";
 
-/** Samples abroad show English screens with their own shop name and currency. */
-const dress = (s: Sample): Ui => JSON.parse(JSON.stringify(copy.en.ui).replaceAll('"Aaram"', `"${s.brand}"`).replaceAll("$", s.currency));
+const bnDigits = (v: string) => v.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
+/** Page-language words, with the sample's own shop name and the English prices in its currency. */
+function dress(s: Sample, lang: Lang): Ui {
+  const walk = (en: unknown, own: unknown): unknown => {
+    if (typeof en === "string" && typeof own === "string") {
+      if (en === copy.en.ui.brand) return s.brand;
+      const price = en.match(/\$([\d,]+\d)/)?.[1];
+      if (!price) return own === "বিকাশ" ? "মোবাইল" : own;
+      return own.replace(/\$[\d,]+\d|৳ [০-৯.,]+[০-৯](?: লাখ)?|[০-৯,]+ টাকা/, () => s.currency + (lang === "bn" ? bnDigits(price) : price));
+    }
+    if (Array.isArray(en)) return en.map((v, k) => walk(v, (own as unknown[])[k]));
+    if (en && typeof en === "object") return Object.fromEntries(Object.entries(en).map(([k, v]) => [k, walk(v, (own as Record<string, unknown>)[k])]));
+    return own;
+  };
+  return walk(copy.en.ui, copy[lang].ui) as Ui;
+}
 
 export function Work({ lang }: { lang: Lang }) {
   const t = copy[lang].workPage;
@@ -23,7 +37,7 @@ export function Work({ lang }: { lang: Lang }) {
           <div className="samples">
             {samples.map((s) => (
               <article key={s.id} style={{ "--h": s.hue } as CSSProperties}>
-                <div className="sample-pic"><ServiceScreen id={s.screen} ui={dress(s)} /></div>
+                <div className="sample-pic"><ServiceScreen id={s.screen} ui={dress(s, lang)} /></div>
                 <h3>{s[lang].title}</h3>
                 <p className="meta">{s[lang].place} <span>{t.sample}</span></p>
                 <p>{s[lang].text}</p>

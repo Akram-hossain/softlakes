@@ -6,7 +6,7 @@ export function Project({ p, lang, level = 3, first = false }: { p: P; lang: Lan
   const H = `h${level}` as "h2" | "h3";
   const t = p[lang];
   const w = copy[lang].workPage;
-  const src = `/projects/${p.id}`;
+  const src = `/projects/${p.id}-${lang}`;
   const load = { loading: first ? "eager" : "lazy", fetchPriority: first ? "high" : "auto", decoding: "async" } as const;
   return (
     <article className={`case${p.dark ? " dark" : ""}`} style={{ background: p.tint }}>
@@ -15,7 +15,7 @@ export function Project({ p, lang, level = 3, first = false }: { p: P; lang: Lan
         <p className="meta">{t.type}, {t.place}</p>
         <p>{t.summary}</p>
         <ul>{t.built.map((b) => <li key={b}>{b}</li>)}</ul>
-        <a className="btn" style={p.dark ? { background: "#fff", color: "#081532" } : { background: "#081532" }} href={p.href} target="_blank" rel="noopener" aria-label={`${w.visit}: ${t.title}`}>{w.visit}</a>
+        <a className="btn" style={p.dark ? { background: "#fff", color: "#081532" } : { background: "#081532" }} href={(lang === "en" && p.hrefEn) || p.href} target="_blank" rel="noopener" aria-label={`${w.visit}: ${t.title}`}>{w.visit}</a>
       </div>
       <div className="case-pic">
         <div className="shot"><i /><i /><i />

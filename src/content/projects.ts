@@ -2,10 +2,12 @@ import type { Lang, ServiceId } from "./types";
 
 type Text = { title: string; place: string; type: string; summary: string; built: string[] };
 
-/** Live client sites. Screenshots live in public/projects: <id>-1440.webp, <id>-800.webp and <id>-phone.webp. */
+/** Live client sites. Screenshots live in public/projects, one set per language: <id>-<bn|en>-1440.webp, -800.webp and -phone.webp. */
 export type Project = Record<Lang, Text> & {
   id: string;
   href: string;
+  /** English address, when the client's site has a separate one. */
+  hrefEn?: string;
   /** Card colour, taken from the client's site. `dark` gives it white text. */
   tint: string;
   dark: boolean;
@@ -25,9 +27,9 @@ export const projects: Project[] = [
     en: { title: "Milton, BSCIC Bogura", place: "Bogura", type: "Website for a manufacturer", summary: "An industrial group from 1985, three factories, one website. The quote form writes the WhatsApp message or email for the buyer.", built: ["Bangla and English", "A page for each company", "Quote form"] },
   },
   {
-    id: "overcast", href: "https://overcastinteriorltd.vercel.app/", tint: "#3a2c22", dark: true, bar: "#54463c",
-    bn: { title: "ওভারকাস্ট ইন্টেরিয়র", place: "বগুড়া", type: "ইন্টেরিয়র স্টুডিওর ওয়েবসাইট", summary: "বাসা ও অফিসের ইন্টেরিয়র কাজের পোর্টফোলিও। প্রতিটি প্রজেক্টের নিজের পাতা, আর সেখান থেকেই পরামর্শের জন্য যোগাযোগ।", built: ["প্রজেক্ট পোর্টফোলিও", "ক্লায়েন্টদের মতামত", "যোগাযোগ ফর্ম"] },
-    en: { title: "Overcast Interior", place: "Bogura", type: "Website for an interior studio", summary: "A portfolio of home and office interiors. Every project has its own page, with a consultation one step away.", built: ["Project portfolio", "Client reviews", "Contact form"] },
+    id: "overcast", href: "https://overcastinteriorltd.com/", hrefEn: "https://overcastinteriorltd.com/en", tint: "#143d43", dark: true, bar: "#faf8f4",
+    bn: { title: "ওভারকাস্ট ইন্টেরিয়র", place: "বগুড়া", type: "ইন্টেরিয়র স্টুডিওর ওয়েবসাইট", summary: "বাসা ও অফিসের ইন্টেরিয়র কাজের পোর্টফোলিও। প্রতিটি কাজের মাপ, ধরন আর সাল দেওয়া, আর ফ্রি কনসালটেশন বুক করা যায় সাইট থেকেই।", built: ["বাংলা ও ইংরেজি", "ডার্ক ও লাইট মোড", "কনসালটেশন বুকিং"] },
+    en: { title: "Overcast Interior", place: "Bogura", type: "Website for an interior studio", summary: "A portfolio of home and office interiors, each with its size, type and year. Visitors can book a free consultation on the site.", built: ["Bangla and English", "Dark and light mode", "Consultation booking"] },
   },
 ];
 
