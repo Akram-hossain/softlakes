@@ -1,8 +1,13 @@
+import type { CSSProperties } from "react";
 import { Footer } from "@/components/Footer";
-import { ProjectCard } from "@/components/ProjectCard";
-import { copy, type Lang } from "@/content";
-import { projects } from "@/content/projects";
+import { Project } from "@/components/Project";
+import { ServiceScreen } from "@/components/screens";
+import { copy, type Lang, type Ui } from "@/content";
+import { projects, samples, type Sample } from "@/content/projects";
 import { crumbs, JsonLd } from "@/lib/seo";
+
+/** Samples abroad show English screens with their own shop name and currency. */
+const dress = (s: Sample): Ui => JSON.parse(JSON.stringify(copy.en.ui).replaceAll('"Aaram"', `"${s.brand}"`).replaceAll("$", s.currency));
 
 export function Work({ lang }: { lang: Lang }) {
   const t = copy[lang].workPage;
@@ -10,16 +15,22 @@ export function Work({ lang }: { lang: Lang }) {
     <>
       <main id="main">
         <div className="wrap page-head"><h1>{t.title}</h1><p>{t.text}</p></div>
-        <div className="wrap work">
-          {/* Filtering is done in CSS with :has(), so this page needs no extra JavaScript. */}
-          <fieldset className="filter">
-            <legend>{t.filter}</legend>
-            {([["all", t.all], ["local", t.local], ["intl", t.intl]] as const).map(([v, label]) => (
-              <label key={v}><input type="radio" name="market" value={v} defaultChecked={v === "all"} /><span>{label}</span></label>
+        <section className="wrap" aria-label={t.local}>
+          <div className="cases">{projects.map((p, i) => <Project key={p.id} p={p} lang={lang} level={2} first={i === 0} />)}</div>
+        </section>
+        <section className="wrap block">
+          <div className="head"><h2>{t.intl}</h2><p>{t.intlText}</p></div>
+          <div className="samples">
+            {samples.map((s) => (
+              <article key={s.id} style={{ "--h": s.hue } as CSSProperties}>
+                <div className="sample-pic"><ServiceScreen id={s.screen} ui={dress(s)} /></div>
+                <h3>{s[lang].title}</h3>
+                <p className="meta">{s[lang].place} <span>{t.sample}</span></p>
+                <p>{s[lang].text}</p>
+              </article>
             ))}
-          </fieldset>
-          <div className="projects">{projects.map((p, i) => <ProjectCard key={p.id} p={p} lang={lang} level={2} wide={i === 0} first={i === 0} />)}</div>
-        </div>
+          </div>
+        </section>
         <JsonLd data={crumbs(lang, "work")} />
       </main>
       <Footer lang={lang} />

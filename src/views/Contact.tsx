@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { OnPlinth } from "@/components/product";
+import { Wave } from "@/components/Hero";
 import { copy, type Lang } from "@/content";
 import { crumbs, JsonLd } from "@/lib/seo";
 import { phoneHref, site } from "@/lib/site";
@@ -10,13 +10,10 @@ export function Contact({ lang }: { lang: Lang }) {
   return (
     <>
       <main id="main" className="wrap contact">
-        <div>
-          <h1>{t.title}</h1>
-          <p className="lead">{t.text}</p>
-          <ContactForm t={copy[lang].form} services={copy[lang].services.map(({ id, name }) => ({ id, name }))} />
-        </div>
+        <div className="page-head"><h1>{t.title}</h1><p>{t.text}</p></div>
+        <ContactForm t={copy[lang].form} services={copy[lang].services.map(({ id, name }) => ({ id, name }))} />
         <aside>
-          <OnPlinth kind="perfume" name={copy[lang].ui.brand} tall={90} />
+          <Wave />
           <h2>{t.direct}</h2>
           <dl>
             <div><dt>{t.phone}</dt><dd>{phoneHref ? <a href={phoneHref}>{site.phone}</a> : site.phone}</dd></div>

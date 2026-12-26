@@ -7,6 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return pageKeys.flatMap((k) => {
     const bn = site.url + to("bn", paths[k]);
     const en = site.url + to("en", paths[k]);
-    return [bn, en].map((url) => ({ url, lastModified: new Date(), alternates: { languages: { bn, en, "x-default": bn } } }));
+    return [en, bn].map((url) => ({ url, lastModified: new Date(), alternates: { languages: { bn, en, "x-default": en } } }));
   });
 }

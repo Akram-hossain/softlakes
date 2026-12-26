@@ -6,22 +6,23 @@ import { Logo } from "./Logo";
 
 type Props = {
   lang: "bn" | "en";
+  home: string;
   links: { href: string; label: string }[];
   contact: { href: string; label: string };
   t: { menu: string; close: string; nav: string; home: string };
 };
 
-export function Header({ lang, links, contact, t }: Props) {
+export function Header({ lang, home, links, contact, t }: Props) {
   const raw = usePathname();
   const path = raw.endsWith("/") ? raw : `${raw}/`;
   const [open, setOpen] = useState(false);
   const shut = () => setOpen(false);
   const here = (href: string) => (path === href ? "page" : undefined);
-  const other = lang === "bn" ? `/en${path}` : path.replace(/^\/en/, "") || "/";
+  const other = lang === "en" ? `/bn${path}` : path.replace(/^\/bn/, "") || "/";
   return (
     <header className="header" data-open={open} onKeyDown={(e) => e.key === "Escape" && shut()}>
       <div className="wrap header-row">
-        <Link href={links[0].href} aria-label={t.home} onClick={shut}><Logo /></Link>
+        <Link href={home} aria-label={t.home} onClick={shut}><Logo /></Link>
         <nav id="nav" aria-label={t.nav}>
           {links.map((n) => <Link key={n.href} href={n.href} aria-current={here(n.href)} onClick={shut}>{n.label}</Link>)}
           <Link className="btn small" href={contact.href} aria-current={here(contact.href)} onClick={shut}>{contact.label}</Link>

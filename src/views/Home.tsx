@@ -1,80 +1,53 @@
 import Link from "next/link";
-import { BrandBuilder } from "@/components/BrandBuilder";
 import { Footer } from "@/components/Footer";
-import { ProjectCard } from "@/components/ProjectCard";
-import { OnPlinth } from "@/components/product";
-import { Phone, ServiceArt, StoreScreen, Toast } from "@/components/screens";
+import { Hero, Wave } from "@/components/Hero";
+import { Project } from "@/components/Project";
+import { ServiceScreen } from "@/components/screens";
+import { ServiceExplorer } from "@/components/ServiceExplorer";
 import { copy, to, type Lang } from "@/content";
 import { projects } from "@/content/projects";
 import { faqLd, JsonLd } from "@/lib/seo";
 import { paths } from "@/lib/site";
 
-const featured = ["nrtech", "milton", "overcast"].flatMap((id) => projects.filter((p) => p.id === id));
-
 export function Home({ lang }: { lang: Lang }) {
   const c = copy[lang];
-  const { ui } = c;
-  const contact = to(lang, paths.contact);
-  const service = (id: string) => `${to(lang, paths.services)}#${id}`;
-  const big = c.services.filter((s) => s.id === "store" || s.id === "ai");
-  const rest = c.services.filter((s) => s.id !== "store" && s.id !== "ai");
+  const services = to(lang, paths.services);
   return (
     <>
       <main id="main">
-        <section className="hero wrap">
-          <h1>{c.hero.line1} <em>{c.hero.line2}</em></h1>
-          <div className="hero-text">
-            <p>{c.hero.text}</p>
-            <div className="actions"><Link className="btn" href={contact}>{c.hero.cta}</Link><Link className="link" href={to(lang, paths.work)}>{c.hero.second}</Link></div>
-          </div>
-          <div className="stage">
-            <OnPlinth kind="cream" name={ui.brand} tall={105} />
-            <Phone><StoreScreen ui={ui} name={ui.brand} item={ui.item} price={ui.price} kind="perfume" /></Phone>
-            <OnPlinth kind="perfume" name={ui.brand} tall={175} />
-            <Toast ui={ui} />
+        <Hero lang={lang} />
+
+        <section className="services-home">
+          <div className="wrap">
+            <div className="head"><h2>{c.servicesHome.title}</h2><p>{c.servicesHome.text}</p></div>
+            <ServiceExplorer items={c.services.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${services}#${s.id}`, screen: <ServiceScreen id={s.id} ui={c.ui} /> }))} />
+            <Link className="btn white" href={services}>{c.servicesHome.more}</Link>
           </div>
         </section>
 
-        <BrandBuilder t={c.builder} ui={ui} contactHref={contact} />
+        <section className="wrap block">
+          <div className="head"><h2>{c.workHome.title}</h2><p>{c.workHome.text}</p></div>
+          <div className="cases">{projects.slice(0, 3).map((p) => <Project key={p.id} p={p} lang={lang} />)}</div>
+          <Link className="btn ghost" href={to(lang, paths.work)}>{c.workHome.all}</Link>
+        </section>
 
-        <section className="band wrap inbox">
-          <div className="head"><h2>{c.inbox.title}</h2><p>{c.inbox.text}</p></div>
-          <div className="before">
-            <h3>{c.inbox.before}</h3>
-            <ul>{c.inbox.chats.map((m) => <li key={m}>{m}</li>)}</ul>
-          </div>
-          <div className="after">
-            <h3>{c.inbox.after}</h3>
-            <ul>{c.inbox.orders.map(([item, info, price]) => <li key={item}><span><b>{item}</b>{info}</span><strong>{price}</strong></li>)}</ul>
+        <section className="promise">
+          <div className="wrap">
+            <div><h2>{c.promise.title}</h2><p>{c.promise.text}</p></div>
+            <dl>{c.promise.items.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
           </div>
         </section>
 
-        <section className="band wrap">
-          <div className="head split"><h2>{c.servicesHome.title}</h2><Link className="link" href={to(lang, paths.services)}>{c.servicesHome.more}</Link></div>
-          <div className="offers">
-            {big.map((s) => (
-              <article key={s.id} className={`offer o-${s.id}`}>
-                <div><h3><Link href={service(s.id)}>{s.name}</Link></h3><p>{s.short}</p></div>
-                <ServiceArt id={s.id} c={c} />
-              </article>
-            ))}
-          </div>
-          <ul className="rows">{rest.map((s) => <li key={s.id}><h3><Link href={service(s.id)}>{s.name}</Link></h3><p>{s.short}</p></li>)}</ul>
-        </section>
-
-        <section className="band wrap">
-          <div className="head split"><h2>{c.workHome.title}</h2><Link className="link" href={to(lang, paths.work)}>{c.workHome.all}</Link></div>
-          <div className="projects">{featured.map((p, i) => <ProjectCard key={p.id} p={p} lang={lang} wide={i === 0} />)}</div>
-        </section>
-
-        <section className="band wrap process">
+        <section className="wrap block process" id="process">
           <h2>{c.process.title}</h2>
-          <ol>{c.process.steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+          <ol>{c.process.steps.map(([a, b], i) => (
+            <li key={a}><div className="tank" aria-hidden="true"><div style={{ height: `${[20, 42, 68, 90][i]}%` }}><Wave /></div></div><h3>{a}</h3><p>{b}</p></li>
+          ))}</ol>
         </section>
 
-        <section className="band wrap faq">
+        <section className="wrap block faq">
           <h2>{c.faqTitle}</h2>
-          <div>{c.faqs.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+          <div>{c.faqs.map(([q, a], i) => <details key={q} open={i === 0} name="faq"><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>
         <JsonLd data={faqLd(lang)} />
       </main>

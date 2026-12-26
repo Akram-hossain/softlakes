@@ -11,8 +11,9 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
       <a className="skip" href="#main">{c.skip}</a>
       <Header
         lang={lang}
-        links={(["home", "services", "work"] as const).map((k) => ({ href: to(lang, paths[k]), label: c.nav[k] }))}
-        contact={{ href: to(lang, paths.contact), label: c.contactUs }}
+        home={to(lang, "/")}
+        links={[{ href: to(lang, paths.services), label: c.nav.services }, { href: to(lang, paths.work), label: c.nav.work }, { href: `${to(lang, "/")}#process`, label: c.nav.process }]}
+        contact={{ href: to(lang, paths.contact), label: c.start }}
         t={{ menu: c.menu, close: c.close, nav: c.mainNav, home: c.homeLabel }}
       />
       {children}

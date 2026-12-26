@@ -1,6 +1,6 @@
 # Softlakes website
 
-Next.js static site. Bangla is the default (`/`), English lives at `/en/`.
+Next.js static site. English is the default (`/`), Bangla lives at `/bn/`.
 
 - `npm run dev` starts it locally.
 - `npm run build` writes the finished site to `out/`. Upload that folder to any host.
@@ -14,9 +14,9 @@ Next.js static site. Bangla is the default (`/`), English lives at `/en/`.
 | All English text | `src/content/en.ts` |
 | Projects (real ones have a link and screenshots in `public/projects/`; samples are drawn) | `src/content/projects.ts` |
 | Colours and layout | `src/app/globals.css` |
-| Product drawings (perfume, T-shirt, headphones, honey, cream) | `src/components/product.tsx` |
-| Drawn phone, website, chat and dashboard screens | `src/components/screens.tsx` |
-| "See your store" builder | `src/components/BrandBuilder.tsx` |
+| Furniture drawings used inside the screens | `src/components/items.tsx` |
+| Drawn store, POS, dashboard, inventory, search and chat screens | `src/components/screens.tsx` |
+| Homepage opening with the waterline | `src/components/Hero.tsx` |
 | Fonts | `src/fonts/` |
 | Logo files | `public/brand/` |
 | Share images | `public/og/` |

@@ -9,7 +9,7 @@ export function pageMeta(lang: Lang, page: PageKey): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: url, languages: { bn: to("bn", paths[page]), en: to("en", paths[page]), "x-default": to("bn", paths[page]) } },
+    alternates: { canonical: url, languages: { bn: to("bn", paths[page]), en: to("en", paths[page]), "x-default": to("en", paths[page]) } },
     openGraph: { type: "website", siteName: site.name, locale: lang === "bn" ? "bn_BD" : "en_US", alternateLocale: lang === "bn" ? "en_US" : "bn_BD", url, title, description, images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -49,7 +49,7 @@ export function organization(lang: Lang) {
         ...(phoneKnown ? { telephone: site.phone } : {}),
         address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressCountry: "BD" },
         areaServed: [{ "@type": "Country", name: "Bangladesh" }, "Worldwide"],
-        knowsLanguage: ["bn", "en"],
+        knowsLanguage: ["en", "bn"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: c.nav.services,

@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { copy, to, type Lang } from "@/content";
 import { pageKeys, paths, phoneHref, site } from "@/lib/site";
+import { Wave } from "./Hero";
 import { Logo } from "./Logo";
 
 export function Footer({ lang, cta = true }: { lang: Lang; cta?: boolean }) {
   const c = copy[lang];
   return (
-    <footer>
+    <footer className={cta ? "" : "short"}>
       {cta && (
         <div className="closing">
-          <div className="wrap">
-            <h2>{c.closing.title}</h2>
-            <div><p>{c.closing.text}</p><Link className="btn white" href={to(lang, paths.contact)}>{c.hero.cta}</Link></div>
-          </div>
+          <div className="wrap"><p>{c.closing.text}</p><Link className="btn" href={to(lang, paths.contact)}>{c.start}</Link></div>
+          <h2><span>{c.closing.title}</span></h2>
         </div>
       )}
       <div className="foot">
+        <Wave />
+        {cta && <p className="mirror" aria-hidden="true"><span>{c.closing.title}</span></p>}
         <div className="wrap foot-grid">
           <div><Logo /><p>{c.footer.text}</p></div>
           <nav aria-label={c.footer.pages}><h2>{c.footer.pages}</h2>{pageKeys.map((k) => <Link key={k} href={to(lang, paths[k])}>{c.nav[k]}</Link>)}</nav>

@@ -1,98 +1,85 @@
 import type { ReactNode } from "react";
-import type { Copy, ProductKind, ServiceId } from "@/content/types";
-import { Product } from "./product";
+import type { ItemKind, ServiceId, Ui } from "@/content";
+import { Item } from "./items";
 
-/*
- * Drawn store screens. They are plain HTML sized in em, so they scale with their frame and stay sharp.
- * All of them are decoration (aria-hidden): the same facts are written in the page text.
- */
-type UI = Copy["ui"];
-type Item = { name: string; item: string; price: string; kind: ProductKind; sales?: string; due?: string };
+/** Drawn product screens. Sizes are in em, and 1em follows the screen's own width, so they scale anywhere. */
+const Frame = ({ kind, narrow, children }: { kind: string; narrow?: boolean; children: ReactNode }) => (
+  <div className={`scr scr-${kind}${narrow ? " narrow" : ""}`} aria-hidden="true"><div className="in">{children}</div></div>
+);
+const kinds: ItemKind[] = ["chair", "lamp", "stool", "vase"];
 
-export const Phone = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`phone ${className}`} aria-hidden="true"><div><i className="island" />{children}</div></div>
+export const WebScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="web">
+    <div className="bar"><i /><i /><i /><span>{ui.url}</span></div>
+    <div className="w-nav"><b>{ui.brand}</b>{ui.nav.map((n) => <span key={n}>{n}</span>)}</div>
+    <div className="w-hero"><div><strong>{ui.headline}</strong><p>{ui.items.chair[0]}, {ui.items.chair[1]}</p><em>{ui.add}</em></div><Item kind="chair" /></div>
+    <div className="w-row">{(["lamp", "stool", "vase"] as const).map((k) => <div key={k}><Item kind={k} /><span>{ui.items[k][0]}</span><b>{ui.items[k][1]}</b></div>)}</div>
+  </Frame>
 );
 
-export const StoreScreen = ({ ui, name, item, price, kind }: Item & { ui: UI }) => (
-  <div className="s-store">
-    <div className="s-shot"><b>{name}</b><Product kind={kind} name={name} /></div>
-    <div className="s-info">
-      <strong>{item}</strong><span className="s-price">{price}</span>
-      {kind !== "tshirt" && kind !== "headphone" && <span className="s-sizes"><i className="on">{(kind === "honey" ? ui.weight : ui.size)[0]}</i><i>{(kind === "honey" ? ui.weight : ui.size)[1]}</i></span>}
-      {kind === "headphone" && <span className="s-sizes"><i className="dot on" /><i className="dot" /><i className="dot" /></span>}
-      {kind === "tshirt" && <span className="s-sizes"><i>M</i><i className="on">L</i><i>XL</i></span>}
-      <small>{ui.cod}</small><span className="s-buy">{ui.buy}</span>
+export const PosScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="pos">
+    <div className="p-grid">
+      <div className="p-cats"><b>{ui.pos.all}</b>{ui.pos.cats.map((c) => <span key={c}>{c}</span>)}</div>
+      <div className="p-items">
+        {[...kinds, "lamp" as const, "chair" as const].map((k, i) => <div key={i} className={i === 0 ? "hit" : i > 3 ? "alt" : ""}><Item kind={k} /><span>{ui.items[k][0]}</span><b>{ui.items[k][1]}</b></div>)}
+      </div>
     </div>
-  </div>
-);
-
-const AppScreen = ({ ui, name, item, price, kind }: Item & { ui: UI }) => (
-  <div className="s-app">
-    <b>{ui.track}</b>
-    <div className="s-item"><Product kind={kind} name={name} /><span><strong>{item}</strong>{price}</span></div>
-    <ol>{ui.steps.map((s, i) => <li key={s} className={i === 2 ? "next" : undefined}>{s}</li>)}</ol>
-    <div className="s-map"><svg viewBox="0 0 260 150"><path d="M-10 40H270M-10 108H270M60-10V160M150-10V160M216-10V160" stroke="#fff" strokeWidth="12" /><path d="M20 108H150V40H216" fill="none" className="route" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="216" cy="40" r="11" className="pin" /><circle cx="216" cy="40" r="4" fill="#fff" /><circle cx="20" cy="108" r="7" fill="#0b0d18" /></svg></div>
-  </div>
-);
-
-export const Browser = ({ ui, name, item, price, kind, url = "yourbrand.com" }: Item & { ui: UI; url?: string }) => (
-  <div className="browser" aria-hidden="true"><div>
-    <div className="b-bar"><i /><i /><i /><span>{url}</span></div>
-    <div className="b-nav"><b>{name}</b>{ui.menu.map((m) => <span key={m}>{m}</span>)}</div>
-    <div className="b-hero"><div><strong>{ui.headline}</strong><span>{item}, {price}</span><i className="s-buy">{ui.buy}</i></div><Product kind={kind} name={name} /></div>
-  </div></div>
-);
-
-const Chat = ({ ui, name, kind }: Item & { ui: UI }) => (
-  <div className="chat" aria-hidden="true"><div>
-    <div className="c-head"><i><Product kind={kind} name={name} /></i><b>{name}</b></div>
-    {(kind === "headphone" ? ui.chatGadget : ui.chat).map((m, i) => <p key={m} className={i % 2 ? "us" : "them"}>{m}</p>)}
-  </div></div>
-);
-
-const week = [42, 58, 50, 71, 64, 88, 100];
-const Dashboard = ({ ui, name, item, kind, sales = ui.salesAmount, due = ui.dueAmount }: Item & { ui: UI }) => (
-  <div className="dash" aria-hidden="true"><div>
-    <b>{name}</b>
-    <div className="d-chart"><span>{ui.sales}</span><strong>{sales}</strong><div className="d-bars">{week.map((h, i) => <span key={ui.days[i]}><i style={{ height: `${h * 0.82}%` }} />{ui.days[i]}</span>)}</div></div>
-    <div className="d-side"><span>{ui.stock}</span><Product kind={kind} name={name} /><strong>{item}</strong></div>
-    <div className="d-side due"><span>{ui.due}</span><strong>{due}</strong></div>
-  </div></div>
-);
-
-const Search = ({ ui, name, kind }: Item & { ui: UI }) => (
-  <div className="search" aria-hidden="true"><div>
-    <div className="q"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500" /><path d="M15.500 15.500L21 21" /></svg>{ui.search}</div>
-    <div className="r first"><div><small>yourbrand.com</small><b>{ui.result}</b><span>{ui.resultText}</span></div><Product kind={kind} name={name} /></div>
-    <div className="r ghost"><i /><i /><i /></div><div className="r ghost"><i /><i /><i /></div>
-  </div></div>
-);
-
-export const Toast = ({ ui, price = ui.price }: { ui: UI; price?: string }) => (
-  <div className="toast" aria-hidden="true"><small>{ui.justNow}</small><b>{ui.newOrder}</b><span>{price}</span></div>
-);
-
-export type ScreenKind = "phone" | "browser" | "chat" | "dashboard" | "app" | "search";
-export function Screen({ screen, ui, ...item }: Item & { screen: ScreenKind; ui: UI }) {
-  switch (screen) {
-    case "phone": return <Phone><StoreScreen ui={ui} {...item} /></Phone>;
-    case "app": return <Phone><AppScreen ui={ui} {...item} /></Phone>;
-    case "browser": return <Browser ui={ui} {...item} />;
-    case "chat": return <Chat ui={ui} {...item} />;
-    case "dashboard": return <Dashboard ui={ui} {...item} />;
-    case "search": return <Search ui={ui} {...item} />;
-  }
-}
-
-/** One drawing per service, used on the home and services pages. */
-const shows: Record<ServiceId, [ScreenKind, ProductKind]> = { website: ["browser", "perfume"], store: ["phone", "tshirt"], ai: ["chat", "tshirt"], app: ["app", "headphone"], software: ["dashboard", "cream"], seo: ["search", "tshirt"] };
-export function ServiceArt({ id, c }: { id: ServiceId; c: Copy }) {
-  const [screen, kind] = shows[id];
-  const k = c.builder.kinds.find((x) => x.id === kind);
-  return (
-    <div className={`art art-${screen}`} data-service={id}>
-      <Screen screen={screen} ui={c.ui} name={c.ui.brand} item={k?.item ?? c.ui.cream} price={k?.price ?? c.ui.creamPrice} kind={kind} />
-      {id === "store" && <Toast ui={c.ui} price={k?.price} />}
+    <div className="p-sale">
+      <strong>{ui.pos.sale}</strong>
+      {ui.pos.lines.map(([n, q, p], i) => <div key={n} className={`line${i === 0 ? " hit" : ""}`}><i>{q}</i><span>{n}</span><b>{p}</b></div>)}
+      <div className="p-total"><span>{ui.pos.total}</span><b>{ui.pos.amount}</b></div>
+      <div className="p-pay">{ui.pos.pay.map((p, i) => <span key={p} className={i === 0 ? "on" : ""}>{p}</span>)}</div>
+      <em>{ui.pos.charge}</em>
     </div>
-  );
+  </Frame>
+);
+
+const bars = [46, 58, 41, 66, 74, 92, 83];
+export const DashScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="dash">
+    <div className="d-side"><b>{ui.brand}</b>{ui.dash.menu.map((m, i) => <span key={m} className={i === 0 ? "on" : ""}>{m}</span>)}</div>
+    <div className="d-main">
+      <strong>{ui.dash.title}</strong>
+      <div className="d-stats">{ui.dash.stats.map(([l, v]) => <div key={l}><span>{l}</span><b>{v}</b></div>)}</div>
+      <div className="d-low">
+        <div className="d-chart"><span>{ui.dash.chart}</span><div>{bars.map((h, i) => <i key={i} style={{ height: `${h}%` }} className={i === 5 ? "on" : ""}><small>{ui.dash.days[i]}</small></i>)}</div></div>
+        <div className="d-orders"><span>{ui.dash.orders}</span>{ui.dash.rows.map(([no, name, from, sum], i) => <div key={no} className={i === 0 ? "hit" : ""}><p><b>{name}</b><small>{no}, {from}</small></p><b>{sum}</b></div>)}</div>
+      </div>
+    </div>
+  </Frame>
+);
+
+export const StockScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="stock">
+    <div className="s-main">
+      <strong>{ui.stock.title}</strong>
+      <div className="s-head">{ui.stock.cols.map((c) => <span key={c}>{c}</span>)}</div>
+      {ui.stock.rows.map(([k, n, who, ok]) => <div className="s-row" key={k}><span><Item kind={k} />{ui.items[k][0]}</span><b>{n}</b><span>{who}</span><em className={ok ? "" : "low"}>{ok ? ui.stock.ok : ui.stock.low}</em></div>)}
+    </div>
+    <div className="s-inv"><span>{ui.stock.invoice}</span><b>{ui.stock.amount}</b><p>{ui.stock.to}</p><p>{ui.stock.due}</p></div>
+  </Frame>
+);
+
+export const SeoScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="seo">
+    <div className="q"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="8.500" cy="8.500" r="5.500" /><path d="m13 13 4 4" /></svg>{ui.seo.query}</div>
+    <div className="r top"><small>{ui.url}</small><b>{ui.seo.title}</b><p>{ui.seo.text}</p></div>
+    {ui.seo.others.map((o) => <div className="r" key={o}><i /><b>{o}</b><i className="long" /></div>)}
+    <div className="g"><span>{ui.seo.chart}</span>
+      <svg viewBox="0 0 200 80" preserveAspectRatio="none"><path className="area" d="M0 70C30 66 44 62 66 58s36-6 56-20 34-14 48-22 20-8 30-10v74H0Z" /><path className="ln" d="M0 70C30 66 44 62 66 58s36-6 56-20 34-14 48-22 20-8 30-10" vectorEffect="non-scaling-stroke" /></svg>
+      <div>{ui.seo.months.map((m) => <small key={m}>{m}</small>)}</div></div>
+  </Frame>
+);
+
+const Chat = ({ ui }: { ui: Ui }) => <div className="chat"><div className="c-head"><b>{ui.brand}</b><i /></div>{ui.ai.chat.map((c, i) => <p key={i} className={i % 2 ? "us" : ""}>{c}</p>)}</div>;
+export const ChatScreen = ({ ui }: { ui: Ui }) => <Frame kind="chat" narrow><Chat ui={ui} /></Frame>;
+export const AiScreen = ({ ui }: { ui: Ui }) => (
+  <Frame kind="ai"><Chat ui={ui} /><ol>{ui.ai.flow.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol></Frame>
+);
+
+const byService = { website: WebScreen, webapp: DashScreen, pos: PosScreen, software: StockScreen, seo: SeoScreen, ai: AiScreen };
+export function ServiceScreen({ id, ui }: { id: ServiceId; ui: Ui }) {
+  const S = byService[id];
+  return <S ui={ui} />;
 }

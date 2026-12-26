@@ -18,7 +18,7 @@ export function ContactForm({ t, services }: { t: Copy["form"]; services: { id: 
     const text = [
       m.hello,
       `${m.name}: ${get("name")}`,
-      `${m.business}: ${get("business")}`,
+      get("business") && `${m.business}: ${get("business")}`,
       `${m.phone}: ${get("phone")}`,
       needs && `${m.needs}: ${needs}`,
       get("details") && `${m.details}: ${get("details")}`,
@@ -26,7 +26,7 @@ export function ContactForm({ t, services }: { t: Copy["form"]; services: { id: 
     setMessage(text);
     setCopied(false);
     if (site.whatsapp) window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${t.subject}: ${get("business")}`)}&body=${encodeURIComponent(text)}`;
+    else window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${t.subject}: ${get("business") || get("name")}`)}&body=${encodeURIComponent(text)}`;
   }
 
   return (
@@ -35,14 +35,14 @@ export function ContactForm({ t, services }: { t: Copy["form"]; services: { id: 
         <label>{t.name}<input name="name" required autoComplete="name" /></label>
         <label>{t.phone}<input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
       </div>
-      <label>{t.business}<input name="business" required autoComplete="organization" placeholder={t.businessHint} /></label>
+      <label>{t.business}<input name="business" autoComplete="organization" /></label>
       <fieldset>
         <legend>{t.needs}</legend>
         <div className="chips">
           {services.map((s) => <label key={s.id}><input type="checkbox" name="needs" value={s.name} /><span>{s.name}</span></label>)}
         </div>
       </fieldset>
-      <label>{t.details}<textarea name="details" rows={4} /></label>
+      <label>{t.details}<textarea name="details" rows={5} placeholder={t.detailsHint} /></label>
       <button className="btn" type="submit">{site.whatsapp ? t.sendWhatsapp : t.sendEmail}</button>
       <div aria-live="polite">
         {message && (
