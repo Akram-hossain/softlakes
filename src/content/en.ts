@@ -35,7 +35,7 @@ export const en: Copy = {
   closing: { title: "Let’s build it", text: "Tell us what you need in a few lines. We’ll reply with where to start." },
   servicesPage: { title: "From the first page to the last invoice", text: "Six services that work alone and connect together.", navLabel: "Services on this page", ask: "Talk about this" },
   workPage: {
-    title: "From Bogura to the world", text: "Real businesses, live websites. Open them and look around.",
+    title: "See what we’ve built", text: "Real businesses, live websites. Open them and look around.",
     local: "Clients in Bangladesh", intl: "International", intlText: "Samples of the kind of systems we build. Client projects are being added.",
     sample: "Sample project", visit: "Visit the site", shotAlt: "Home page of the {name} website",
   },
