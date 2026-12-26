@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 
 type Props = {
@@ -16,11 +16,18 @@ export function Header({ lang, home, links, contact, t }: Props) {
   const raw = usePathname();
   const path = raw.endsWith("/") ? raw : `${raw}/`;
   const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const look = () => setStuck(scrollY > 12);
+    look();
+    addEventListener("scroll", look, { passive: true });
+    return () => removeEventListener("scroll", look);
+  }, []);
   const shut = () => setOpen(false);
   const here = (href: string) => (path === href ? "page" : undefined);
   const other = lang === "en" ? `/bn${path}` : path.replace(/^\/bn/, "") || "/";
   return (
-    <header className="header" data-open={open} onKeyDown={(e) => e.key === "Escape" && shut()}>
+    <header className="header" data-open={open} data-stuck={stuck} onKeyDown={(e) => e.key === "Escape" && shut()}>
       <div className="wrap header-row">
         <Link href={home} aria-label={t.home} onClick={shut}><Logo /></Link>
         <nav id="nav" aria-label={t.nav}>

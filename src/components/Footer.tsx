@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { copy, to, type Lang } from "@/content";
+import { policies, policyKeys, policyPaths } from "@/content/policies";
 import { pageKeys, paths, phoneHref, site } from "@/lib/site";
 import { Wave } from "./Hero";
 import { Art, Decor } from "./Lake";
@@ -29,7 +30,10 @@ export function Footer({ lang, cta = true }: { lang: Lang; cta?: boolean }) {
             {phoneHref ? <a href={phoneHref}>{site.phone}</a> : <span>{site.phone}</span>}
             <a href={`mailto:${site.email}`}>{site.email}</a><span>{site.address[lang]}</span></div>
         </div>
-        <p className="wrap legal">© {new Date().getFullYear()} {site.name}</p>
+        <div className="wrap legal">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <nav aria-label={policies[lang].label}>{policyKeys.map((k) => <Link key={k} href={to(lang, policyPaths[k])}>{policies[lang].pages[k].name}</Link>)}</nav>
+        </div>
       </div>
     </footer>
   );

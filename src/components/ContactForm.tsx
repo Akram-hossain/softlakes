@@ -1,10 +1,10 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import type { Copy } from "@/content/types";
 import { site } from "@/lib/site";
 
 /** Static-site friendly: the form writes the message, then opens WhatsApp (or email) with it filled in. */
-export function ContactForm({ t, services }: { t: Copy["form"]; services: { id: string; name: string }[] }) {
+export function ContactForm({ t, services, children }: { t: Copy["form"]; services: { id: string; name: string }[]; children?: ReactNode }) {
   const opened = (app: string, to: string) => t.opened.replace("{app}", app).replace("{to}", to);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
@@ -44,6 +44,7 @@ export function ContactForm({ t, services }: { t: Copy["form"]; services: { id: 
       </fieldset>
       <label>{t.details}<textarea name="details" rows={5} placeholder={t.detailsHint} /></label>
       <button className="btn" type="submit">{site.whatsapp ? t.sendWhatsapp : t.sendEmail}</button>
+      {children}
       <div aria-live="polite">
         {message && (
           <div className="sent">

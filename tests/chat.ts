@@ -79,6 +79,10 @@ talk-thanks: অনেক ধন্যবাদ আপু
 talk-salam: assalamu alaikum apu
 talk-number: 01712345678
 start: ami ekta kaj korate chai
+refund: kaj pochondo na hole taka ferot diben
+refund: if i cancel will you give my money back
+terms: apnara ki likhito chukti koren
+privacy: আমার নাম্বার কি অন্য কাউকে দিবেন
 none: who is the president of america
 none: ঢাকা থেকে কক্সবাজার বাস কয়টায় ছাড়ে
 none: আলুর দাম কত আজকে বাজারে

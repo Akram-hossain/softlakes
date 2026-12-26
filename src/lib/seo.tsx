@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { copy, to, type Lang } from "@/content";
+import { policies, policyPaths, type PolicyKey } from "@/content/policies";
 import { paths, site, type PageKey } from "./site";
 
-export function pageMeta(lang: Lang, page: PageKey): Metadata {
-  const { title, description } = copy[lang].meta[page];
-  const url = to(lang, paths[page]);
-  const images = [{ url: `/og/${page}-${lang}.png`, width: 1200, height: 630, alt: title }];
+export const pageMeta = (lang: Lang, page: PageKey) => meta(lang, paths[page], copy[lang].meta[page], page);
+export const policyMeta = (lang: Lang, page: PolicyKey) => {
+  const { title, description } = policies[lang].pages[page];
+  return meta(lang, policyPaths[page], { title: `${title} | ${site.name}`, description }, "home");
+};
+
+function meta(lang: Lang, path: string, { title, description }: { title: string; description: string }, picture: PageKey): Metadata {
+  const url = to(lang, path);
+  const images = [{ url: `/og/${picture}-${lang}.png`, width: 1200, height: 630, alt: title }];
   return {
     title,
     description,
-    alternates: { canonical: url, languages: { bn: to("bn", paths[page]), en: to("en", paths[page]), "x-default": to("en", paths[page]) } },
+    alternates: { canonical: url, languages: { bn: to("bn", path), en: to("en", path), "x-default": to("en", path) } },
     openGraph: { type: "website", siteName: site.name, locale: lang === "bn" ? "bn_BD" : "en_US", alternateLocale: lang === "bn" ? "en_US" : "bn_BD", url, title, description, images },
     twitter: { card: "summary_large_image", title, description, images },
   };
